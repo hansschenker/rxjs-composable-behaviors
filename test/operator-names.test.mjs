@@ -15,8 +15,8 @@ const operators = require('rxjs/operators')
 const exportsByName = { ...operators, onErrorResumeNextWith: require('rxjs').onErrorResumeNextWith }
 const document = readFileSync(new URL('../operator-names.md', import.meta.url), 'utf8')
 const [valueGroup, timeGroup] = document.split(/^## (?:Value|Time)-based operators$/m).slice(1)
-const parse = section => [...section.matchAll(/^\| \[`(\w+)`\]\(https:\/\/github\.com\/ReactiveX\/rxjs\/blob\/7\.8\.2\/src\/internal\/operators\/(\w+\.ts)\) \| `([a-z]\w*)` \|$/gm)]
-  .map(([, original, file, proposal]) => ({ original, file, proposal }))
+const parse = section => [...section.matchAll(/^\| \[`(\w+)`\]\(https:\/\/github\.com\/ReactiveX\/rxjs\/blob\/7\.8\.2\/src\/internal\/operators\/(\w+\.ts)\) \| `([a-z]\w*)` \| ([^|\n]+) \|$/gm)]
+  .map(([, original, file, proposal, behavior]) => ({ original, file, proposal, behavior }))
 const values = parse(valueGroup)
 const times = parse(timeGroup)
 const rows = [...values, ...times]
@@ -32,6 +32,21 @@ test('each of the 114 catalog names occurs once, with a source link', () => {
     const stem = original === 'onErrorResumeNext' ? 'onErrorResumeNextWith' : original
     assert.equal(file, stem + '.ts')
     assert.ok(existsSync(join(directory, 'src', 'internal', 'operators', file)), file)
+  }
+})
+
+test('every operator and configuration has a Behavior hint of at most 40 characters', () => {
+  assert.equal(document.match(/^\| Original name \| New name \| Behavior \|$/gm)?.length, 2)
+  assert.match(document, /^\| Original call \| New name \| Behavior \|$/m)
+  const variants = [...document.matchAll(/^\| `([^`\n]+)` \| `([a-z]\w*)` \| ([^|\n]+) \|$/gm)]
+    .map(([, original, proposal, behavior]) => ({ original, proposal, behavior }))
+  assert.equal(variants.length, 10)
+  const hints = new Map()
+  for (const {original, proposal, behavior} of [...rows, ...variants]) {
+    assert.ok(behavior.trim() && behavior === behavior.trim(), original + ' needs a hint')
+    assert.ok([...behavior].length <= 40, original + ' exceeds 40 characters')
+    if (hints.has(proposal)) assert.equal(behavior, hints.get(proposal), proposal)
+    hints.set(proposal, behavior)
   }
 })
 

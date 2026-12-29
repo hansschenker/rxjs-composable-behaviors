@@ -1,12 +1,12 @@
 # RxJS Composable Behaviors
 
-**[Original name → New name](operator-names.md)** · [61 value-based operators](operator-names.md#value-based-operators) · [53 time-based operators](operator-names.md#time-based-operators) · [Selected configurations](operator-names.md#selected-configurations)
+**[Original name → New name → Behavior](operator-names.md)** · [61 value-based operators](operator-names.md#value-based-operators) · [53 time-based operators](operator-names.md#time-based-operators) · [Selected configurations](operator-names.md#selected-configurations)
 
 *RxJS 7.8.2 · First teaching proposal*
 
 A traveller types **Ber** and then **Bern**. The first search is still running. Should the second search wait, replace it, run alongside it or be ignored?
 
-Our design goal is to make every policy visible in the operator name. A reader should be able to predict the answer. **Learn a small set of base behaviors once. Combine familiar words to describe a new operator.** In the tables, the original names are the RxJS API. The new names are our teaching vocabulary.
+Our design goal is to make every policy visible in the operator name. A reader should be able to predict the answer. **Learn a small set of base behaviors once. Combine familiar words to describe a new operator.** In the tables, the original names are the RxJS API. The new names are our teaching vocabulary. Cover **Behavior** and predict the result, then check the hint. Each hint fits in 40 characters.
 
 ## Build a name
 
@@ -59,7 +59,7 @@ Now move the projection into a separate `map(lookup)` before `exhaustAll()`. Ber
 
 ## Two ways to group the names
 
-The [Reactive Semantic Matrix](https://github.com/hansschenker/rxjs-rsm/blob/e45f3b8256e9f5c1db34e236e4a11fb1203a6410/matrix.json) records value and time sensitivity independently. For this two-column reference we give each original name one home.
+The [Reactive Semantic Matrix](https://github.com/hansschenker/rxjs-rsm/blob/e45f3b8256e9f5c1db34e236e4a11fb1203a6410/matrix.json) records value and time sensitivity independently. For this reference we give each original name one home.
 
 - **Value-based** includes data, counts, positions, sequence structure and lifecycle events. `bufferCount(3)` waits for a third value. `takeLast(2)` waits for normal completion. The count tells us how many values to retain.
 - **Time-based** includes clock time, Control Sources and the relative progress of overlapping work. `bufferTime(300)` follows the clock. `takeUntil(stop$)` follows a signal. `switchMap` follows competing arrivals, even if no timer is involved.
@@ -81,7 +81,7 @@ A required time dependency takes precedence when both dimensions apply. For an o
 
 ## Verify the examples
 
-Use Node.js 22 or later and npm. The [tests](test/operator-names.test.mjs) check the table against the installed exports and run selected examples on a virtual clock. The naming choices remain proposals for readers to evaluate.
+Use Node.js 22 or later and npm. The [tests](test/operator-names.test.mjs) check the names against the installed exports, enforce the 40-character hint limit and run selected examples on a virtual clock. The naming choices remain proposals for readers to evaluate.
 
 ```bash
 npm ci
