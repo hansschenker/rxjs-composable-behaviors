@@ -133,8 +133,8 @@ A clock, a scheduler, a control signal or the relative progress of active Branch
 | [`timeInterval`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timeInterval.ts) | `mapWithElapsedTime` | Attach time since last value or start |
 | [`retryWhen`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/retryWhen.ts) | `retryOnErrorWhen` | After error, retry on a signal |
 | [`repeatWhen`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/repeatWhen.ts) | `repeatOnCompleteWhen` | After completion, repeat on a signal |
-| [`observeOn`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/observeOn.ts) | `scheduleDeliveryOn` | Schedule delivery to the reader |
-| [`subscribeOn`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/subscribeOn.ts) | `scheduleConnectionOn` | Schedule connection to the source |
+| [`observeOn`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/observeOn.ts) | `scheduleDeliveryOnScheduler` | Schedule delivery to the reader |
+| [`subscribeOn`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/subscribeOn.ts) | `scheduleConnectionOnScheduler` | Schedule connection to the source |
 
 ## Selected configurations
 
@@ -157,7 +157,8 @@ Keep the numbers and functions in the arguments. Give distinct policies distinct
 
 - **Time and values.** This two-group reading uses the [Reactive Semantic Matrix](https://github.com/hansschenker/rxjs-rsm/blob/e45f3b8256e9f5c1db34e236e4a11fb1203a6410/matrix.json). A required time dependency takes priority, including mixed cases such as `switchMap`. Conditional cases use the default policy. The value group includes structural choices such as `take(3)`. Those choices count occurrences without inspecting the payload.
 - **Order and time.** `zipWith` pairs by position. `combineLatestWith` uses whichever values are current when an input arrives. `concatWith` follows a fixed input list. `concatMap` must decide what to do when a new input arrives during an active Branch.
-- **Control.** `Signal` means a supplied Control Source. `When` denotes a selector or factory. `Time` denotes a clock-based rule. `OnSourceComplete` on an `All` operator refers to completion of the sequence supplying the Branches.
+- **[On, When and By](naming-rules.md).** `On<Event>` names a trigger. `When` means a function selects or creates a Control Source. `By<Criterion>` names the basis for a decision. `OnSourceComplete` refers to completion of the sequence supplying the Branches.
+- **Control and scheduling.** `Signal` takes a Control Source directly. `Time` denotes a clock-based rule. `OnScheduler` specifies where delivery or connection is scheduled.
 - **Sharing.** `publish` denotes explicit connection for the ordinary connectable form. `shareReplay(1)` keeps an active source connected at zero readers by default. Setting `refCount: true` releases the active connection when the last reader leaves.
 - **Scope.** This table covers the [pipeable catalog](https://github.com/hansschenker/rxjs-cse-glossary/blob/f21fdaf3e4297aa82e9b347521917712f1ddd479/data/operators.tsv). For `combineLatest`, `concat`, `merge`, `onErrorResumeNext`, `partition`, `race` and `zip`, read the [rxjs/operators exports](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts). Their root names create sequences. The root also exports the pipeable `onErrorResumeNextWith`. An older export and a newer one can have the same teaching name without being interchangeable across overloads.
 

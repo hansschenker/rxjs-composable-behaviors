@@ -5,9 +5,12 @@
   "description": "A teaching vocabulary for RxJS 7.8.2 operators, with reproducible checks.",
   "type": "module",
   "scripts": {
-    "test": "node --test test/operator-names.test.mjs"
+    "build": "tsc -p tsconfig.json",
+    "infer": "npm run --silent build && node tools/infer.mjs",
+    "test": "npm run build && node --test test/*.test.mjs"
   },
   "devDependencies": {
-    "rxjs": "7.8.2"
+    "rxjs": "7.8.2",
+    "typescript": "5.8.3"
   }
 }

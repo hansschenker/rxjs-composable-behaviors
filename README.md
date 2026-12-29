@@ -29,6 +29,20 @@ Read across to add projection. Read down to change the policy. Cover one cell an
 
 **Why keep `All`?** After `map(lookup)`, a reader receives lookup descriptions. After `switchMap(lookup)`, the reader receives replies. The suffix makes the change in output visible. The prefix tells us which Branches can contribute.
 
+## From an intention to a name
+
+Use the [rules for On, When and By](naming-rules.md) to read a use case in either direction.
+
+| Ask | Name part | Example |
+| --- | --- | --- |
+| Which event activates the action? | `On<Event>` | Failure activates `retryOnError`. |
+| Does a function supply a Control Source? | `When` | Select a closing signal for each Batch with `bufferCloseWhen`. |
+| Which criterion governs the decision? | `By<Criterion>` | Pair first with first, second with second using `combineByIndexWith`. |
+
+A single name can answer two questions. In `retryOnErrorWhen`, the source failure and the permission to retry can occur at different times. In `combineByIndexAllOnSourceComplete`, the position determines the partners and completion of the Branch source determines when to connect.
+
+Try the [lookup tool](tools/infer.mjs) with the commands below. It accepts [structured facts](src/rules.ts) and a [limited set of English descriptions](src/describe.ts). “Split the readings” asks for clarification. “One live group per station” identifies `partitionByKeyIntoLiveGroups` and finds `groupBy`.
+
 ## The starting vocabulary
 
 | Question | Base behaviors |
@@ -86,6 +100,7 @@ Use Node.js 22 or later and npm. The [tests](test/operator-names.test.mjs) check
 ```bash
 npm ci
 npm test
+npm run --silent infer -- "One live group per station"
 ```
 
 ## Authors and sources
