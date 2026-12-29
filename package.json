@@ -1,0 +1,13 @@
+{
+  "name": "rxjs-composable-behaviors",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A teaching vocabulary for RxJS 7.8.2 operators, with reproducible checks.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/operator-names.test.mjs"
+  },
+  "devDependencies": {
+    "rxjs": "7.8.2"
+  }
+}
